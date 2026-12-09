@@ -22,6 +22,9 @@ BACKUP_ROOT=${BACKUP_ROOT:-/var/backups/waynode/deployments}
 COMPOSE_NAME=${COMPOSE_NAME:-docker-compose.ffrapposerver.yml}
 ALLOW_LEGACY_SOURCE=${ALLOW_LEGACY_SOURCE:-0}
 DEPLOYMENT_RETENTION_DAYS=${DEPLOYMENT_RETENTION_DAYS:-30}
+DEPLOYMENT_RETENTION_COUNT=${DEPLOYMENT_RETENTION_COUNT:-5}
+DEPLOYMENT_FAILED_RETENTION_DAYS=${DEPLOYMENT_FAILED_RETENTION_DAYS:-30}
+BUILD_CACHE_MAX_BYTES=${BUILD_CACHE_MAX_BYTES:-21474836480}
 DEPLOY_MIN_FREE_BYTES=${DEPLOY_MIN_FREE_BYTES:-34359738368}
 
 say() { printf '%s\n' "$*"; }
@@ -31,6 +34,10 @@ need() { command -v "$1" >/dev/null 2>&1 || die "$1 is required."; }
 case "$DEPLOY_SHA" in *[!0-9a-f]*|'') die "DEPLOY_SHA must be lowercase hexadecimal." ;; esac
 [[ ${#DEPLOY_SHA} == 40 ]] || die "DEPLOY_SHA must contain 40 characters."
 case "$DEPLOY_ID" in *[!a-zA-Z0-9._-]*|'') die "DEPLOY_ID contains unsupported characters." ;; esac
+for value in "$DEPLOYMENT_RETENTION_COUNT" "$DEPLOYMENT_FAILED_RETENTION_DAYS" "$BUILD_CACHE_MAX_BYTES"; do
+  case "$value" in *[!0-9]*|'') die "Retention settings must be non-negative integers." ;; esac
+done
+(( DEPLOYMENT_RETENTION_COUNT >= 1 )) || die "DEPLOYMENT_RETENTION_COUNT must keep at least the current set."
 case "$DEPLOYMENT_RETENTION_DAYS" in
   *[!0-9]*|'') die "DEPLOYMENT_RETENTION_DAYS must be a non-negative integer." ;;
 esac
@@ -191,13 +198,26 @@ restore_backup_timer_state() {
 }
 
 prune_successful_recovery_sets() {
-  local marker recovery_dir failed=0
-  while IFS= read -r -d '' marker; do
-    recovery_dir=${marker%/SUCCEEDED}
+  local marker recovery_dir failed=0 kept=0
+  # Successful sets: keep the newest DEPLOYMENT_RETENTION_COUNT and drop any
+  # older than DEPLOYMENT_RETENTION_DAYS. The set just written is always kept.
+  while IFS= read -r recovery_dir; do
     [[ "$(dirname "$recovery_dir")" == "$BACKUP_ROOT" ]] || continue
+    [[ "$recovery_dir" != "$transaction_dir" ]] || { kept=$((kept + 1)); continue; }
+    if (( kept < DEPLOYMENT_RETENTION_COUNT )) \
+      && [[ -z "$(find "$recovery_dir/SUCCEEDED" -mtime "+$DEPLOYMENT_RETENTION_DAYS")" ]]; then
+      kept=$((kept + 1))
+      continue
+    fi
     rm -rf -- "$recovery_dir" || failed=1
-  done < <(find "$BACKUP_ROOT" -mindepth 2 -maxdepth 2 -type f -name SUCCEEDED \
-    -mtime "+$DEPLOYMENT_RETENTION_DAYS" -print0)
+  done < <(find "$BACKUP_ROOT" -mindepth 2 -maxdepth 2 -type f -name SUCCEEDED -printf '%T@ %h\n' \
+    | sort -rn | cut -d' ' -f2-)
+  # Failed or abandoned sets stay for diagnosis, but not indefinitely.
+  while IFS= read -r -d '' recovery_dir; do
+    [[ ! -e "$recovery_dir/SUCCEEDED" && "$recovery_dir" != "$transaction_dir" ]] || continue
+    rm -rf -- "$recovery_dir" || failed=1
+  done < <(find "$BACKUP_ROOT" -mindepth 1 -maxdepth 1 -type d \
+    -mtime "+$DEPLOYMENT_FAILED_RETENTION_DAYS" -print0)
   return "$failed"
 }
 
@@ -381,4 +401,6 @@ trap - ERR
 cleanup_stage
 prune_successful_recovery_sets || say "Non-fatal: recovery-set pruning failed."
 docker image prune -f --filter until=168h >/dev/null || say "Non-fatal: image pruning failed."
+docker builder prune -af --max-used-space "$BUILD_CACHE_MAX_BYTES" >/dev/null \
+  || say "Non-fatal: build cache pruning failed."
 say "Deployment complete and publicly verified: $DEPLOY_SHA"

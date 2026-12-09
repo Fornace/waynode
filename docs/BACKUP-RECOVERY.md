@@ -90,9 +90,12 @@ environment, data volume, server image, and sandbox image together. If any
 rollback step fails, the service is deliberately left stopped and the recovery
 set path is printed; serving an unknown source/data combination is not allowed.
 The transaction also restores the prior backup service/timer files and their
-enabled and active state. Successful recovery sets older than 30 days are
-removed after a later successful deployment; failed transactions are retained
-for diagnosis and manual recovery.
+enabled and active state. After each successful deployment the newest five successful
+recovery sets are kept and any older than 30 days are removed; failed or
+abandoned transactions are kept for 30 days for diagnosis and manual recovery,
+then removed. BuildKit cache is capped at 20 GiB after every deployment.
+Sandboxes for agent runs and terminals are ephemeral, so the runtime removes
+each stopped VM and its root disk.
 
 ## Restore
 
