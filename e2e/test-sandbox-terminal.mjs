@@ -49,6 +49,7 @@ function fakeSdk(events) {
       configure({ bind(value) { calls.volume = [path, value]; } });
       return this;
     },
+    ephemeral(value) { calls.ephemeral = value; return this; },
     replace() { return this; },
     async create() { return sandbox; },
   };
@@ -85,6 +86,7 @@ await new Promise((resolve) => setImmediate(resolve));
 assert.equal(output, "Waynode", "stdout and stderr are streamed through the adapter");
 assert.deepEqual(exitEvent, { exitCode: 0 }, "guest exit is forwarded");
 assert.deepEqual(fixture.calls.volume, ["/workspace", "/data/repos/space"], "only the worktree is bind-mounted");
+assert.equal(fixture.calls.ephemeral, true, "terminal sandboxes leave no persistent disk behind");
 assert.equal(fixture.calls.exec[0].command, "pi");
 assert.equal(fixture.calls.exec[0].options.cwd, "/workspace");
 assert.equal(fixture.calls.exec[0].options.stdinPipe, true, "stdin is programmatically writable");
