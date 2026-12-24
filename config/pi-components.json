@@ -1,34 +1,34 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-09",
+  "reviewedAt": "2026-12-24",
   "pi": {
     "package": "@earendil-works/pi-coding-agent",
-    "version": "1.8.0",
-    "integrity": "sha512-0ZsEDc+/Gl/ag6TNpPGecIWfC0DGsaVJonAT/8erGfBbSBwd8y/MQHZ+27uKT6SdWRsNjORQgcOz+dBILLep5g=="
+    "version": "1.11.0",
+    "integrity": "sha512-fbrXgetaUwe5gn6rU4KUe5kzqZOzuupjmerbTNCa+0KPtkdJpVUkQEMC1WF93T1zT6qC+oOk961uUFKv24WbPA=="
   },
   "packages": [
     {
       "name": "pi-codex-goal",
-      "version": "0.7.14",
-      "integrity": "sha512-IfwH+qeIlxYJqL0kx8X5yDyCiPMo7ctVq89pwYo3vCQK1MGUYErXJ5Vk+56weALKmJkisXvEZ9nQxfu/E2iD/Q=="
+      "version": "0.7.26",
+      "integrity": "sha512-HpzWDd75A0C9WVAcrW0zhlk4GEcet08LwkFUBBMkvC6TkaVVx5BpXHaz12d9BOhPIbe8ZlIFlDO1EG1IHYrG5Q=="
     },
     {
       "name": "pi-lean-ctx",
-      "version": "3.12.16",
-      "integrity": "sha512-V5RAnBaQ01Do6wFwBkpiQlhoLYBLmU8QkXAzaAmgXNYXCV5GNc8T8irnx/vepy/Xc+rgg1zuPJWZ8jOjDcWhlQ=="
+      "version": "3.12.27",
+      "integrity": "sha512-03RSDNlHpdCRnsSdtYOpxfO8C493+Zz1cmKR7a4HKuE59QGeYybYSSQ3J+swmK/dodHadM0kcuWWnLAALn301g=="
     }
   ],
   "leanCtx": {
-    "version": "3.12.16",
-    "releaseTag": "v3.12.16",
+    "version": "3.12.27",
+    "releaseTag": "v3.12.27",
     "assets": {
       "x86_64": {
         "name": "lean-ctx-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "5681285ee993173d8bd91283fba66af6840695b14e2581f1c0a6b9dd3d9a889f"
+        "sha256": "987f83d315a227a73ea9252887ad0b41b523aaa4a8e5d8625c7cc41f541bb917"
       },
       "aarch64": {
         "name": "lean-ctx-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "fdb98533f85c14cf8df65c3a657736ad98193d8e9e3816b557994a6fc9d60044"
+        "sha256": "c7bf90ce4dc4fefec24dc660ef8b21ae3908a01b42c797bb37b54c01719d175d"
       }
     }
   }
