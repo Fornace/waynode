@@ -45,11 +45,18 @@ function npmField(spec, field) {
 
 async function leanRelease(version) {
   const url = `https://api.github.com/repos/yvgude/lean-ctx/releases/tags/v${version}`;
+  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || "";
+  const headers = { Accept: "application/vnd.github+json", "User-Agent": "waynode-pi-updater" };
+  if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetch(url, {
-    headers: { Accept: "application/vnd.github+json", "User-Agent": "waynode-pi-updater" },
+    headers,
     signal: AbortSignal.timeout(20_000),
   });
-  if (!response.ok) throw new Error(`Lean-ctx release lookup failed: HTTP ${response.status}`);
+  if (!response.ok) {
+    const remaining = response.headers.get("x-ratelimit-remaining") ?? "unknown";
+    const body = (await response.text().catch(() => "")).slice(0, 200).replace(/\s+/g, " ");
+    throw new Error(`Lean-ctx release lookup failed: HTTP ${response.status} (ratelimit-remaining=${remaining}) ${body}`.trim());
+  }
   const release = await response.json();
   const assets = Object.fromEntries(release.assets.map((asset) => [asset.name, asset]));
   const readAsset = (name) => {
