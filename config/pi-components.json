@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-28",
+  "reviewedAt": "2026-12-29",
   "pi": {
     "package": "@earendil-works/pi-coding-agent",
     "version": "1.12.0",
@@ -9,26 +9,26 @@
   "packages": [
     {
       "name": "pi-codex-goal",
-      "version": "0.7.28",
-      "integrity": "sha512-0FBcLRY797GPQfGYy68IYlfAShAI5wyu9rwiHCfQ5IBcryRIoCuu6BWNFAKqoxgjGOjpyk3mS7wsdum4G8ceXA=="
+      "version": "0.7.29",
+      "integrity": "sha512-COb1VPbIQhDf8954MwSWQcaZNFFGUQ/0E/Q4maQyT4ovhev9U09dr62dpmefcG90LBFI2F24+4XAbWL8xEqqAQ=="
     },
     {
       "name": "pi-lean-ctx",
-      "version": "3.12.30",
-      "integrity": "sha512-w8AjdAuGqczQBt3dIohUCojBiizO5LrxcsVlJje5ULB9WQzzyjZT+tXYot5BsYwUeZa/1uwOs0ip0Y4b96tnRQ=="
+      "version": "3.12.31",
+      "integrity": "sha512-cBjx2jh8XPqO275qG21gudNVO5VF4c440Bso5p9vbi6JOumvboB2m69tNzN4y3pP0sWpx/QHJ+j8jjugx1twYg=="
     }
   ],
   "leanCtx": {
-    "version": "3.12.30",
-    "releaseTag": "v3.12.30",
+    "version": "3.12.31",
+    "releaseTag": "v3.12.31",
     "assets": {
       "x86_64": {
         "name": "lean-ctx-x86_64-unknown-linux-musl.tar.gz",
-        "sha256": "2e32382610b2812a88fc8946d4e5ee0cb9957fc989472b54fdb3f6eb1909c40b"
+        "sha256": "8981f384d15f365991b5cbcb6f6a042835f6f2165e34171ce222530c0957d4e6"
       },
       "aarch64": {
         "name": "lean-ctx-aarch64-unknown-linux-musl.tar.gz",
-        "sha256": "e9f8b4dc8dccd7861789c9aa1939e08ec47f3ef51030a02e6cfdacce61225763"
+        "sha256": "30423e184a9a0e035f0275fb0a27987948556c9c2b97689a1b842b9a19bbdfb7"
       }
     }
   }
