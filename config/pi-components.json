@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "reviewedAt": "2026-12-31",
+  "reviewedAt": "2027-01-01",
   "pi": {
     "package": "@earendil-works/pi-coding-agent",
     "version": "1.12.0",
@@ -9,8 +9,8 @@
   "packages": [
     {
       "name": "pi-codex-goal",
-      "version": "0.7.29",
-      "integrity": "sha512-COb1VPbIQhDf8954MwSWQcaZNFFGUQ/0E/Q4maQyT4ovhev9U09dr62dpmefcG90LBFI2F24+4XAbWL8xEqqAQ=="
+      "version": "0.7.30",
+      "integrity": "sha512-8BSmH6tUTW3QK/BpTN6eE40o/fjlAHw/XQg80MhX9e+FdhxPWC8UYkNcSVaDbQHjlvu72pBeB7rTYDSUGEUOPw=="
     },
     {
       "name": "pi-lean-ctx",
