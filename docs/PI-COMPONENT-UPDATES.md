@@ -1,6 +1,6 @@
 # Pi component updates
 
-Reviewed: 2026-12-31
+Reviewed: 2027-01-01
 
 Waynode keeps pi and its runtime packages current through a daily, tested,
 reproducible update workflow. Production images never install floating versions.
@@ -10,7 +10,7 @@ reproducible update workflow. Production images never install floating versions.
 The source of truth is `config/pi-components.json`:
 
 - `@earendil-works/pi-coding-agent` 1.12.0
-- `pi-codex-goal` 0.7.29
+- `pi-codex-goal` 0.7.30
 - `pi-lean-ctx` 3.12.32
 - standalone `lean-ctx` 3.12.32 for Linux x86_64 and aarch64
 - Node.js 26.8.1 from the immutable official `node:26.8.1-slim` multi-platform
@@ -99,7 +99,7 @@ use the baked directory directly.
 
 ## Compatibility receipt
 
-Sources reviewed on 2026-12-31:
+Sources reviewed on 2027-01-01:
 
 - Pi packages and update commands:
   <https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/packages.md>
